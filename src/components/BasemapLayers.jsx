@@ -3,17 +3,18 @@ import { LayersControl, LayerGroup, TileLayer } from 'react-leaflet';
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services';
 
 // Pilihan basemap (kontrol bawaan Leaflet, pojok kanan atas). Taruh di dalam <MapContainer>.
-export default function BasemapLayers() {
+// satellite: buka dalam mode Satelit.
+export default function BasemapLayers({ satellite = false }) {
   return (
     <LayersControl position="topright">
-      <LayersControl.BaseLayer checked name="Peta">
+      <LayersControl.BaseLayer checked={!satellite} name="Peta">
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution="&copy; OpenStreetMap"
           maxZoom={19}
         />
       </LayersControl.BaseLayer>
-      <LayersControl.BaseLayer name="Satelit">
+      <LayersControl.BaseLayer checked={satellite} name="Satelit">
         <LayerGroup>
           <TileLayer
             url={`${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`}

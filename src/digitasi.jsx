@@ -738,7 +738,7 @@ export default function Digitasi({ token, onNavigate }) {
               zoom={DEFAULT_ZOOM}
               style={{ height: 540, width: '100%', borderRadius: 18 }}
             >
-              <BasemapLayers />
+              <BasemapLayers satellite />
 
               <MapClick enabled={addMode} onClick={addPoint} />
 

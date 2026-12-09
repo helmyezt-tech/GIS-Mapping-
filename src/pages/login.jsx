@@ -28,7 +28,7 @@ export default function LoginPage({ onLogin, onNavigate }) {
 
       <div style={s.card} className="auth-card">
         <div style={s.logoWrap}>
-          <img src="/ppks.png" alt="PPKS" style={s.logo} />
+          <img src="/logo.png" alt="PPKS" style={s.logo} />
         </div>
 
         <div style={s.kicker}>LOGIN</div>

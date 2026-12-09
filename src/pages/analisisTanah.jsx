@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { apiRequest } from '../services/api';
-import { MapContainer, TileLayer, Marker, Circle, Popup } from 'react-leaflet';
+import { MapContainer, Marker, Circle, Popup } from 'react-leaflet';
 import L from 'leaflet';
+import BasemapLayers from '../components/BasemapLayers.jsx';
 import 'leaflet/dist/leaflet.css';
 
 delete L.Icon.Default.prototype._getIconUrl;
@@ -597,10 +598,7 @@ export default function AnalisisTanah({ token, onNavigate, onLogout }) {
                     scrollWheelZoom={false}
                     style={{ height: 310, width: '100%' }}
                   >
-                    <TileLayer
-                      attribution="&copy; OpenStreetMap"
-                      url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                    />
+                    <BasemapLayers />
 
                     <Marker position={[mapLat, mapLng]}>
                       <Popup>

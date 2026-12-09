@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   MapContainer,
-  TileLayer,
   Marker,
   Popup,
   Polygon,
@@ -10,6 +9,7 @@ import {
   useMapEvents,
 } from 'react-leaflet';
 import L from 'leaflet';
+import BasemapLayers from './components/BasemapLayers.jsx';
 import { apiRequest } from './services/api';
 import 'leaflet/dist/leaflet.css';
 
@@ -738,10 +738,7 @@ export default function Digitasi({ token, onNavigate }) {
               zoom={DEFAULT_ZOOM}
               style={{ height: 540, width: '100%', borderRadius: 18 }}
             >
-              <TileLayer
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                attribution="© OpenStreetMap"
-              />
+              <BasemapLayers />
 
               <MapClick enabled={addMode} onClick={addPoint} />
 
